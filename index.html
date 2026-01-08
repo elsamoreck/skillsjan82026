@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Complete Dating Skills Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(42px, 9vw, 95px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 580px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Section */
+        .section {
+            padding: 90px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .section-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .section-icon {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-icon span {
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .section-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .section > p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .section strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .section em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Steps Box */
+        .steps-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .steps-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .steps-content {
+            padding: 20px 26px 26px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-item .num {
+            width: 28px;
+            height: 28px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            color: var(--white);
+        }
+
+        .step-item div {
+            flex: 1;
+        }
+
+        .step-item h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .step-item p {
+            font-size: 15px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        /* Key Box */
+        .key-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 28px;
+        }
+
+        .key-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .key-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>COMPLETE GUIDE</span>
+        </div>
+        <h1>THE <span class="accent">COMPLETE</span><br>DATING SKILLS<br>SYSTEM</h1>
+        <p class="hero-sub">Everything you need—from the first text to making a move that feels natural. Step-by-step breakdowns of texting, flirting, reading signals, and escalating with confidence.</p>
+        <div class="scroll-cue">
+            <span class="text">PREVIEW</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Most men fumble dating because they're missing the fundamentals. They don't know how to text without killing attraction. They can't flirt without being awkward. They freeze when it's time to make a move. And they rationalize all of it as "not having game" when really, they just never learned the skills.</p>
+            <p>This guide breaks down every essential—texting that builds attraction, flirting that creates tension, reading signals correctly, and making moves that feel smooth, not forced. Master these and dating stops being a mystery. It becomes a skill set you can execute with confidence.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-icon"><span>💬</span></div>
+                    <span class="section-tag">SKILL ONE</span>
+                </div>
+                <h2>TEXTING THAT BUILDS ATTRACTION</h2>
+                <p>Most men kill attraction through text before they ever get a date. They text too much, respond too fast, over-explain everything, and turn conversations into interviews. <strong>Texting is about creating curiosity and logistics—not connection.</strong></p>
+                <p>Good texting leaves her wanting more. It's playful, brief, and unpredictable. <em>You're not trying to be her text buddy. You're setting up in-person meetups where real attraction happens.</em></p>
+                <div class="steps-box">
+                    <h3>THE TEXTING FRAMEWORK</h3>
+                    <div class="steps-content">
+                        <div class="step-item">
+                            <div class="num">1</div>
+                            <div>
+                                <h4>MATCH HER INVESTMENT</h4>
+                                <p>If she sends short texts, you send short texts. Never double her effort. Equal investment is the rule.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">2</div>
+                            <div>
+                                <h4>BE UNPREDICTABLE</h4>
+                                <p>Sometimes respond in 10 minutes, sometimes 3 hours. Predictable = boring. Variance = interesting.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">3</div>
+                            <div>
+                                <h4>TEASE, DON'T INTERVIEW</h4>
+                                <p>"You seem like trouble" beats "What do you do for fun?" every time. Playful > interrogation.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">4</div>
+                            <div>
+                                <h4>GET TO THE POINT</h4>
+                                <p>After 5-10 texts, suggest meeting: "Let's continue this Thursday. Drinks at 7." Direct, not tentative.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-box">
+                    <h3>KEY PRINCIPLE</h3>
+                    <p>Text for logistics, not connection. Save the real conversation for in-person. Keep texts short, playful, and aimed at setting up dates—not building pen pals.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-icon"><span>⚡</span></div>
+                    <span class="section-tag">SKILL TWO</span>
+                </div>
+                <h2>FLIRTING THAT CREATES TENSION</h2>
+                <p>Flirting isn't about compliments or being nice. It's about creating playful tension—the kind that makes her feel the chemistry between you. <strong>Most men are too safe, too polite, too eager to be liked. That kills attraction.</strong></p>
+                <p>Real flirting has edge. It's teasing, push-pull, challenging. <em>You're not trying to make her comfortable—you're making her feel something. Tension is the foundation of attraction.</em></p>
+                <div class="steps-box">
+                    <h3>THE FLIRTING FRAMEWORK</h3>
+                    <div class="steps-content">
+                        <div class="step-item">
+                            <div class="num">1</div>
+                            <div>
+                                <h4>PLAYFUL ACCUSATIONS</h4>
+                                <p>"You're definitely trouble." "I bet you always get what you want." Make her prove you wrong. Creates engagement.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">2</div>
+                            <div>
+                                <h4>PUSH-PULL DYNAMIC</h4>
+                                <p>"You're cool—for now." "I like you. This might be a problem." Give interest, then pull back. Creates uncertainty.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">3</div>
+                            <div>
+                                <h4>HOLD EYE CONTACT LONGER</h4>
+                                <p>Two seconds longer than comfortable. Don't look away first. This alone creates massive tension without words.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">4</div>
+                            <div>
+                                <h4>PHYSICAL PROXIMITY</h4>
+                                <p>Get close when you talk. Lean in. Stand closer than "friendly." Proximity communicates intent clearly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-box">
+                    <h3>KEY PRINCIPLE</h3>
+                    <p>Flirting is tension management. Too safe = friend zone. Too aggressive = creepy. The sweet spot is playful challenge with just enough edge to make her feel the chemistry.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-icon"><span>👁</span></div>
+                    <span class="section-tag">SKILL THREE</span>
+                </div>
+                <h2>READING HER SIGNALS CORRECTLY</h2>
+                <p>Most men either miss obvious green lights or misread politeness as interest. <strong>Learning to read signals accurately saves you from wasted time and embarrassing moments.</strong></p>
+                <p>Green lights mean she wants you to escalate. Yellow lights mean calibrate. Red lights mean stop. <em>Your job is to recognize which is which—and respond accordingly.</em></p>
+                <div class="steps-box">
+                    <h3>THE SIGNAL FRAMEWORK</h3>
+                    <div class="steps-content">
+                        <div class="step-item">
+                            <div class="num">1</div>
+                            <div>
+                                <h4>GREEN LIGHTS (GO)</h4>
+                                <p>She holds eye contact. She laughs at everything. She touches you. She finds reasons to be close. These are invitations.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">2</div>
+                            <div>
+                                <h4>YELLOW LIGHTS (CALIBRATE)</h4>
+                                <p>She's engaged but not initiating touch. She's smiling but maintaining distance. Go slower. Build more comfort first.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">3</div>
+                            <div>
+                                <h4>RED LIGHTS (STOP)</h4>
+                                <p>Body turned away. One-word answers. Checking her phone constantly. Mentions boyfriend. Exit gracefully immediately.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">4</div>
+                            <div>
+                                <h4>TEST WITH SMALL ESCALATIONS</h4>
+                                <p>Touch her arm briefly when making a point. If she leans in or reciprocates, green light. If she pulls back, yellow/red.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-box">
+                    <h3>KEY PRINCIPLE</h3>
+                    <p>Watch her actions, not her words. If she's making it easy for you to escalate, escalate. If she's creating distance, give her space. Let her behavior guide your moves.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-content">
+                <div class="section-header">
+                    <div class="section-icon"><span>🎯</span></div>
+                    <span class="section-tag">SKILL FOUR</span>
+                </div>
+                <h2>MAKING A MOVE THAT FEELS NATURAL</h2>
+                <p>Most men either wait too long and miss the window, or move too fast and kill the vibe. <strong>The key is escalating smoothly—building tension gradually until the move feels inevitable, not forced.</strong></p>
+                <p>A good move doesn't come out of nowhere. It's the natural culmination of escalation. <em>If you've built the tension correctly, the kiss or physical escalation happens because it's the only logical next step.</em></p>
+                <div class="steps-box">
+                    <h3>THE ESCALATION FRAMEWORK</h3>
+                    <div class="steps-content">
+                        <div class="step-item">
+                            <div class="num">1</div>
+                            <div>
+                                <h4>BUILD PROXIMITY FIRST</h4>
+                                <p>Start with accidental touches. Sit closer. Walk side by side. Gradually close physical distance throughout the date.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">2</div>
+                            <div>
+                                <h4>CREATE A MOMENT</h4>
+                                <p>Mid-conversation, pause. Hold eye contact. Let the silence build. This is the window. She knows what's coming.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">3</div>
+                            <div>
+                                <h4>THE TRIANGULAR GAZE</h4>
+                                <p>Look at her eyes, then her lips, then back to her eyes. This signals intent without words. If she mirrors it, go.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">4</div>
+                            <div>
+                                <h4>MOVE WITH CONFIDENCE</h4>
+                                <p>Don't ask permission. Don't hesitate. Lean in smoothly and decisively. Hesitation kills the moment. Confidence creates it.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="num">5</div>
+                            <div>
+                                <h4>IF SHE PULLS BACK</h4>
+                                <p>Smile. "No worries." Pull back yourself. Don't make it awkward. Try again later or accept it and move on gracefully.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="key-box">
+                    <h3>KEY PRINCIPLE</h3>
+                    <p>Escalation should feel like a dance, not a negotiation. Build tension gradually through proximity, eye contact, and touch. When the moment arrives, move decisively—not tentatively.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Four essential skills. Text for logistics, not connection—keep it brief and playful. Flirt with tension, not compliments—tease, challenge, hold eye contact. Read her signals accurately—green means go, yellow means calibrate, red means stop. Make your move naturally—build tension gradually, then escalate decisively when the moment arrives. Master these fundamentals and dating becomes a skill you execute with confidence, not a mystery you stumble through hoping for luck.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Want My Best In-Depth Training on Flirting?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
